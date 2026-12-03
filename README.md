@@ -36,7 +36,7 @@ Register your first account through the application, then promote it to `admin` 
 - Customer and staff registration
 - Secure sign-in with role-aware redirects
 - Role-based access control for Customer, Staff, and Administrator roles
-- Customer appointment requests, appointment receipt, and support conversations
+- Customer appointment requests, appointment proof, and support conversations
 - Staff operations dashboard, appointment queue, and inquiry handling
 - Administrator staff approval, service catalogue management, appointment records, sales records, and analytics views
 - Service image uploads stored in Supabase Storage
