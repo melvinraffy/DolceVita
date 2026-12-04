@@ -6,7 +6,8 @@
     "scripts": {
         "dev": "vite",
         "build": "vite build",
-        "preview": "vite preview"
+        "preview": "vite preview",
+        "deploy:admin-create-staff": "npx supabase functions deploy admin-create-staff --project-ref gyzfswactxkggwepkfpw"
     },
     "dependencies": {
         "@supabase/supabase-js": "^2.118.0",

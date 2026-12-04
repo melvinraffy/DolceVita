@@ -12,8 +12,11 @@
 The **Staff management** page lets an administrator create an active staff account and assign its available services in one workflow. Deploy the protected Edge Function before using that page:
 
 ```bash
-supabase functions deploy admin-create-staff
+npx supabase login
+npm run deploy:admin-create-staff
 ```
+
+Confirm the deployment at `https://gyzfswactxkggwepkfpw.supabase.co/functions/v1/admin-create-staff`: an `OPTIONS` request should no longer return `404 Requested function was not found`.
 
 The function uses Supabase-managed `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` runtime secrets. Do not expose the service-role key in the frontend or Vercel environment variables.
 
