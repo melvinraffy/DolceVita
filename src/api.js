@@ -101,7 +101,13 @@ export const apiCreateExpense = (details) => rpc('create_expense', { request: de
 export const apiCloseCashDrawer = (details) => rpc('close_cash_drawer', { request: details });
 export async function apiCreateStaff(details) {
   const { data, error } = await supabase.functions.invoke('admin-create-staff', { body: details });
-  fail(error, data?.error || 'The staff account could not be created.');
+  if (error) {
+    const message = error.message || '';
+    if (/failed to send|fetch|network|function/i.test(message)) {
+      throw new Error('The staff-creation service is not available yet. Deploy the Supabase Edge Function named "admin-create-staff", then try again.');
+    }
+    throw new Error(message || data?.error || 'The staff account could not be created.');
+  }
   if (data?.error) throw new Error(data.error);
   return data;
 }
