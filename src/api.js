@@ -95,6 +95,10 @@ export const apiCreateWalkInSale = (details) => rpc('create_walk_in_sale', { req
 export const apiStaffInquiryMessage = (id, message, status) => rpc('staff_inquiry_message', { inquiry: id, body: message, next_status: status || 'responded' });
 export const apiApproveStaff = (id) => rpc('approve_staff', { staff_id: id });
 export const apiRejectStaff = (id) => rpc('reject_staff', { staff_id: id });
+export const apiSaveAppointmentReview = (appointmentId, rating, review) => rpc('save_appointment_review', { appointment: appointmentId, score: rating, body: review });
+export const apiSaveStaffServices = (staffId, serviceIds) => rpc('save_staff_services', { staff_id: staffId, service_ids: serviceIds });
+export const apiCreateExpense = (details) => rpc('create_expense', { request: details });
+export const apiCloseCashDrawer = (details) => rpc('close_cash_drawer', { request: details });
 
 export async function apiInquiryResponseTemplates() {
   const { data, error } = await supabase.from('inquiry_response_templates').select('*').order('title');
