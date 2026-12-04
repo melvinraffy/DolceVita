@@ -99,6 +99,12 @@ export const apiSaveAppointmentReview = (appointmentId, rating, review) => rpc('
 export const apiSaveStaffServices = (staffId, serviceIds) => rpc('save_staff_services', { staff_id: staffId, service_ids: serviceIds });
 export const apiCreateExpense = (details) => rpc('create_expense', { request: details });
 export const apiCloseCashDrawer = (details) => rpc('close_cash_drawer', { request: details });
+export async function apiCreateStaff(details) {
+  const { data, error } = await supabase.functions.invoke('admin-create-staff', { body: details });
+  fail(error, data?.error || 'The staff account could not be created.');
+  if (data?.error) throw new Error(data.error);
+  return data;
+}
 
 export async function apiInquiryResponseTemplates() {
   const { data, error } = await supabase.from('inquiry_response_templates').select('*').order('title');
