@@ -53,4 +53,4 @@ npm run deploy:public-ai
 npm run deploy:rbac-ai
 ```
 
-The public assistant receives only the public service catalogue. The RBAC assistant requires a valid Supabase session and independently verifies active staff or administrator access before drafting a reply for human review.
+The public assistant receives only the public service catalogue. The RBAC assistant requires a valid Supabase session and independently verifies active staff or administrator access. Its `mode: "assistant"` answers read-only questions from server-fetched support records, and only administrators can access sales totals. Open inquiries are **not** confirmed unread messages; the database does not track read receipts. The existing draft-reply mode still requires a conversation and returns a draft for human review. Deploy the updated RBAC Edge Function with `npm run deploy:rbac-ai` as well as deploying the frontend for these personnel features to work in production.

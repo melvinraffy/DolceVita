@@ -27,7 +27,7 @@ async function callAiFunction(environmentName, body, requiresSession = false) {
   try {
     result = await fetch(configuredFunctionUrl(environmentName), { method: 'POST', headers, body: JSON.stringify(body) });
   } catch (error) {
-    if (error instanceof TypeError) throw new Error('The AI service is unreachable. Confirm the Supabase Edge Function is deployed and that VITE_PUBLIC_AI_FUNCTION_URL is correct in Vercel.');
+    if (error instanceof TypeError) throw new Error(`The AI service is unreachable. Confirm the Edge Function is deployed and ${environmentName} is configured correctly.`);
     throw error;
   }
   const data = await result.json().catch(() => ({}));
@@ -122,6 +122,7 @@ export const apiCreateExpense = (details) => rpc('create_expense', { request: de
 export const apiCloseCashDrawer = (details) => rpc('close_cash_drawer', { request: details });
 export const apiPublicAiAssistant = (message) => callAiFunction('VITE_PUBLIC_AI_FUNCTION_URL', { message });
 export const apiRbacAiAssistant = ({ instruction, conversation }) => callAiFunction('VITE_RBAC_AI_FUNCTION_URL', { instruction, conversation }, true);
+export const apiPersonnelAiAssistant = (message) => callAiFunction('VITE_RBAC_AI_FUNCTION_URL', { mode: 'assistant', message }, true);
 export async function apiCreateStaff(details) {
   const { data, error } = await supabase.functions.invoke('admin-create-staff', { body: details });
   if (error) {
