@@ -7,9 +7,11 @@
 5. Register a customer account in the app. To make an administrator, open **Table Editor → profiles**, change that account's `role` to `admin`, and keep `status` as `active`.
 6. Sign out and sign in again as that administrator. You can then create services, approve staff, and upload service photos.
 
-## Admin-created staff accounts
+## Admin-created receptionist accounts
 
-The **Staff management** page lets an administrator create an active staff account and assign its available services in one workflow. Deploy the protected Edge Function before using that page:
+Service specialists are **not** staff accounts: admins add specialist names and assign services under **Specialists & receptionists**. Reception/cashier accounts retain a separate sign-in and process appointments. For the specialist booking workflow, apply `migrations/20261204_customer_reviews_staff_reports.sql`, then `migrations/20261205_customer_appointment_rescheduling.sql`, then `migrations/20261205_specialist_availability.sql`, then `migrations/20261206_separate_service_specialists.sql` in Supabase SQL Editor. The final migration does not convert existing staff accounts or historical staff-assigned bookings into specialists. Add each specialist and assign their services in the admin UI after deploying the frontend.
+
+The **Specialists & receptionists** page also lets an administrator create a reception/cashier staff login. Deploy the updated protected Edge Function before creating these accounts:
 
 ```bash
 npx supabase login

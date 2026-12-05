@@ -66,7 +66,7 @@ export async function apiLogin({ email, password, account_type }) {
   fail(profileError);
   if (profile.status !== 'active') {
     await supabase.auth.signOut();
-    throw new Error(profile.status === 'inactive' ? 'Your staff registration was not approved. Please contact the salon administrator.' : 'Your staff account is awaiting administrator approval.');
+    throw new Error(profile.status === 'inactive' ? 'Your receptionist registration was not approved. Please contact the salon administrator.' : 'Your receptionist account is awaiting administrator approval.');
   }
   if ((account_type === 'customer' && profile.role !== 'customer') || (account_type === 'staff' && !['staff', 'admin'].includes(profile.role))) {
     await supabase.auth.signOut();
@@ -93,7 +93,7 @@ export async function apiRegister(details) {
   fail(error);
   if (account_type === 'staff') {
     await supabase.auth.signOut();
-    return { message: 'Staff registration submitted. An administrator must approve the account before sign-in.' };
+    return { message: 'Receptionist registration submitted. An administrator must approve the account before sign-in.' };
   }
   if (!data.session) return { message: 'Account created. Check your email to confirm your account, then sign in.' };
   const { data: profile, error: profileError } = await supabase.from('profiles').select('*').eq('id', data.user.id).single();
@@ -119,7 +119,9 @@ export const apiStaffInquiryMessage = (id, message, status) => rpc('staff_inquir
 export const apiApproveStaff = (id) => rpc('approve_staff', { staff_id: id });
 export const apiRejectStaff = (id) => rpc('reject_staff', { staff_id: id });
 export const apiSaveAppointmentReview = (appointmentId, rating, review) => rpc('save_appointment_review', { appointment: appointmentId, score: rating, body: review });
-export const apiSaveStaffServices = (staffId, serviceIds) => rpc('save_staff_services', { staff_id: staffId, service_ids: serviceIds });
+export const apiCreateSpecialist = (name) => rpc('create_specialist', { specialist_name: name });
+export const apiSaveSpecialistServices = (specialistId, serviceIds) => rpc('save_specialist_services', { specialist_id: specialistId, service_ids: serviceIds });
+export const apiSetSpecialistActive = (specialistId, active) => rpc('set_specialist_active', { specialist_id: specialistId, active });
 export const apiCreateExpense = (details) => rpc('create_expense', { request: details });
 export const apiCloseCashDrawer = (details) => rpc('close_cash_drawer', { request: details });
 export const apiPublicAiAssistant = (message) => callAiFunction('VITE_PUBLIC_AI_FUNCTION_URL', { message });
@@ -130,9 +132,9 @@ export async function apiCreateStaff(details) {
   if (error) {
     const message = error.message || '';
     if (/failed to send|fetch|network|function/i.test(message)) {
-      throw new Error('The staff-creation service is not available yet. Deploy the Supabase Edge Function named "admin-create-staff", then try again.');
+      throw new Error('The receptionist account service is not available yet. Deploy the Supabase Edge Function named "admin-create-staff", then try again.');
     }
-    throw new Error(message || data?.error || 'The staff account could not be created.');
+    throw new Error(message || data?.error || 'The receptionist account could not be created.');
   }
   if (data?.error) throw new Error(data.error);
   return data;

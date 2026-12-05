@@ -41,13 +41,8 @@ Deno.serve(async (request) => {
   const phoneNumber = String(payload.phone_number || '').trim();
   const address = String(payload.address || '').trim();
   const password = String(payload.password || '');
-  const serviceIds = Array.isArray(payload.service_ids) ? [...new Set(payload.service_ids.map(Number).filter(Number.isFinite))] : [];
 
   if (!firstName || !lastName || !email || password.length < 8) return response({ error: 'Enter first name, last name, email, and a password with at least 8 characters.' }, 400);
-  if (!serviceIds.length) return response({ error: 'Assign at least one available service to the new staff member.' }, 400);
-
-  const { data: availableServices, error: serviceError } = await adminClient.from('services').select('id').in('id', serviceIds).eq('is_active', true).eq('is_available', true);
-  if (serviceError || availableServices?.length !== serviceIds.length) return response({ error: 'One or more selected services are unavailable.' }, 400);
 
   const { data: created, error: createError } = await adminClient.auth.admin.createUser({
     email,
@@ -55,13 +50,10 @@ Deno.serve(async (request) => {
     email_confirm: true,
     user_metadata: { first_name: firstName, last_name: lastName, phone_number: phoneNumber, address, account_type: 'staff' },
   });
-  if (createError || !created.user) return response({ error: createError?.message || 'The staff account could not be created.' }, 400);
+  if (createError || !created.user) return response({ error: createError?.message || 'The receptionist account could not be created.' }, 400);
 
   const { error: profileError } = await adminClient.from('profiles').update({ status: 'active', updated_at: new Date().toISOString() }).eq('id', created.user.id).eq('role', 'staff');
   if (profileError) return response({ error: profileError.message }, 500);
 
-  const { error: assignmentError } = await adminClient.from('staff_service_assignments').insert(serviceIds.map((serviceId) => ({ staff_id: created.user.id, service_id: serviceId })));
-  if (assignmentError) return response({ error: assignmentError.message }, 500);
-
-  return response({ id: created.user.id, message: `${firstName} ${lastName} was added as an active staff member.` }, 201);
+  return response({ id: created.user.id, message: `${firstName} ${lastName} was added as an active receptionist.` }, 201);
 });
