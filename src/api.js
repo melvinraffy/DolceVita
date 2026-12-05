@@ -106,6 +106,7 @@ export const apiCreateAppointment = async (details) => {
   return { ...result, appointment_id: result.appointment_id || result.id };
 };
 export const apiCustomerRescheduleAppointment = (id, date, time) => rpc('customer_reschedule_appointment', { appointment: id, new_date: date, new_time: time });
+export const apiSpecialistBusyTimes = (specialist, date) => rpc('specialist_busy_times', { specialist, on_date: date });
 export const apiCreateInquiry = (message) => rpc('create_inquiry', { body: message, critical: true });
 export const apiCreateGuestInquiry = (message) => rpc('create_guest_inquiry', { body: message });
 export const apiGuestSupportConversation = (inquiryId, accessToken) => rpc('guest_support_conversation', { inquiry: inquiryId, access_token: accessToken });
