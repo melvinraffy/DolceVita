@@ -134,3 +134,19 @@
 #chatbotModal .assistant-modal-header{padding:.72rem 1rem}
 #chatbotModal .assistant-modal-header h2{line-height:1.15}
 @media(max-width:575.98px){#chatbotModal .assistant-modal-header{padding:.68rem .85rem}}
+
+/* Free up conversation space on the support panel, including personnel AI chat. */
+#chatbotModal .assistant-modal-header{gap:.65rem;padding:.45rem .85rem}
+#chatbotModal .assistant-mark{width:2.6rem;height:2.6rem;font-size:1rem}
+#chatbotModal .assistant-close{width:2.5rem;height:2.5rem;min-height:2.5rem;margin-left:0}
+#chatbotModal .assistant-composer{margin-top:.35rem;padding:.45rem .85rem!important}
+#chatbotModal .assistant-composer textarea{min-height:2.75rem;max-height:7rem;padding:.45rem .6rem!important}
+#chatbotModal .assistant-composer button{min-height:2.75rem!important;height:2.75rem!important}
+@media(max-width:575.98px){#chatbotModal .assistant-modal-header{padding:.4rem .7rem}#chatbotModal .assistant-mark{width:2.4rem;height:2.4rem}#chatbotModal .assistant-modal-body{padding:.65rem}#chatbotModal .assistant-composer{margin:0 -.65rem;padding:.4rem .65rem!important}}
+
+/* Customer support and public AI are separate channels, never a shared message thread. */
+#chatbotModal .assistant-mode-tabs{display:flex;gap:.4rem;margin:0 0 .6rem}
+#chatbotModal .assistant-mode-tabs button{flex:1;min-height:2.4rem;padding:.35rem .5rem;border:1px solid rgba(143,85,197,.3);border-radius:.7rem;color:#70458d;background:#fff;font-size:.8rem;font-weight:700}
+#chatbotModal .assistant-mode-tabs button.is-active{border-color:#8f55c5;color:#fff;background:#8f55c5}
+#chatbotModal .assistant-mode-tabs button:focus-visible{outline:2px solid #ffd36b;outline-offset:2px}
+#chatbotModal .assistant-mode-tabs button:disabled{opacity:.6;cursor:wait}
