@@ -152,3 +152,7 @@
 #chatbotModal .assistant-mode-tabs button.is-active{border-color:#8f55c5;color:#fff;background:#8f55c5}
 #chatbotModal .assistant-mode-tabs button:focus-visible{outline:2px solid #ffd36b;outline-offset:2px}
 #chatbotModal .assistant-mode-tabs button:disabled{opacity:.6;cursor:wait}
+
+/* Keep customer appointment actions together on overview and appointments pages. */
+.customer-appointment-end{min-width:0;margin-left:auto;text-align:right}.customer-appointment-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.4rem .75rem;margin-top:.35rem}.customer-appointment-actions .customer-receipt-link{display:inline-flex;align-items:center;gap:.25rem;margin:0;white-space:nowrap}.customer-appointment-actions .btn{white-space:nowrap}.customer-appointment-list>div{min-width:0}.customer-appointment-list>div>.customer-appointment-card{min-width:0}
+@media(max-width:575.98px){.customer-appointment-card{flex-wrap:wrap;align-items:flex-start}.customer-appointment-card>.flex-grow-1{flex:1 1 calc(100% - 5rem);min-width:0}.customer-appointment-end{width:100%;margin-left:0;text-align:left}.customer-appointment-actions{justify-content:flex-start}.customer-appointment-actions .btn{width:auto;min-width:0}.customer-reschedule-form{margin-top:.75rem}}
