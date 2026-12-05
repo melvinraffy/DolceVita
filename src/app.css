@@ -156,3 +156,7 @@
 /* Keep customer appointment actions together on overview and appointments pages. */
 .customer-appointment-end{min-width:0;margin-left:auto;text-align:right}.customer-appointment-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.4rem .75rem;margin-top:.35rem}.customer-appointment-actions .customer-receipt-link{display:inline-flex;align-items:center;gap:.25rem;margin:0;white-space:nowrap}.customer-appointment-actions .btn{white-space:nowrap}.customer-appointment-list>div{min-width:0}.customer-appointment-list>div>.customer-appointment-card{min-width:0}
 @media(max-width:575.98px){.customer-appointment-card{flex-wrap:wrap;align-items:flex-start}.customer-appointment-card>.flex-grow-1{flex:1 1 calc(100% - 5rem);min-width:0}.customer-appointment-end{width:100%;margin-left:0;text-align:left}.customer-appointment-actions{justify-content:flex-start}.customer-appointment-actions .btn{width:auto;min-width:0}.customer-reschedule-form{margin-top:.75rem}}
+
+/* Unread marks customer messages until this account opens the conversation. */
+.staff-inquiry-unread{display:inline-flex;align-items:center;justify-content:center;padding:.3rem .55rem;border-radius:999px;color:#fff;background:#a54b9d;font-size:.72rem;font-weight:800;white-space:nowrap}
+@media(max-width:575.98px){.staff-inquiry-unread{padding:.25rem .4rem;font-size:.66rem}}
