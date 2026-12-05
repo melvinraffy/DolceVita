@@ -82,7 +82,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
 
 /* Compact public support panel: desktop uses a focused right-side conversation window. */
 #chatbotModal.dv-react-modal{align-items:flex-end;justify-content:flex-end;padding:0 1.5rem 5.75rem;background:rgba(67,36,79,.12)}
-#chatbotModal .dv-react-modal-card.chat-modal{width:min(100%,28rem);height:min(50dvh,32rem);max-height:50dvh;margin:0;border-radius:1.25rem;box-shadow:0 22px 52px rgba(67,36,79,.26)}
+#chatbotModal .dv-react-modal-card.chat-modal{width:min(100%,36rem);height:min(65dvh,42rem);max-height:65dvh;margin:0;border-radius:1.25rem;box-shadow:0 22px 52px rgba(67,36,79,.26)}
 #chatbotModal .assistant-modal-header{padding:.9rem 1rem}
 #chatbotModal .assistant-modal-body{padding:.85rem}
 #chatbotModal .assistant-messages{gap:.55rem;padding:.05rem .05rem .6rem}
