@@ -6,7 +6,7 @@ security definer
 set search_path=public
 as $$
 begin
-  if not exists(select 1 from public.profiles where id=auth.uid() and role='customer' and status='active') then
+  if not exists(select 1 from public.profiles profile where profile.id=auth.uid() and profile.role='customer' and profile.status='active') then
     raise exception 'Customer access is required.';
   end if;
   return query select template.id, template.title from public.inquiry_response_templates template order by template.title;
@@ -23,11 +23,11 @@ declare
   selected_template public.inquiry_response_templates;
   target_inquiry bigint;
 begin
-  if not exists(select 1 from public.profiles where id=auth.uid() and role='customer' and status='active') then
+  if not exists(select 1 from public.profiles profile where profile.id=auth.uid() and profile.role='customer' and profile.status='active') then
     raise exception 'Customer access is required.';
   end if;
 
-  select * into selected_template from public.inquiry_response_templates where id=template_id;
+  select * into selected_template from public.inquiry_response_templates template where template.id=template_id;
   if selected_template.id is null then
     raise exception 'That support question is no longer available.';
   end if;
@@ -37,7 +37,7 @@ begin
     values(auth.uid(),true,'responded')
     returning id into target_inquiry;
   else
-    if not exists(select 1 from public.customer_inquiries where id=inquiry and customer_id=auth.uid()) then
+    if not exists(select 1 from public.customer_inquiries customer_inquiry where customer_inquiry.id=inquiry and customer_inquiry.customer_id=auth.uid()) then
       raise exception 'Conversation not found.';
     end if;
     target_inquiry := inquiry;

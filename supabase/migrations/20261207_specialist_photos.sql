@@ -2,8 +2,8 @@
 alter table public.specialists add column if not exists photo_path text;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('specialist-photos', 'specialist-photos', true, 2097152, array['image/jpeg','image/png','image/webp'])
-on conflict (id) do update set public=true, file_size_limit=2097152, allowed_mime_types=excluded.allowed_mime_types;
+values ('specialist-photos', 'specialist-photos', true, 52428800, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public=true, file_size_limit=52428800, allowed_mime_types=excluded.allowed_mime_types;
 
 create policy "specialist photo public read" on storage.objects for select to public
 using (bucket_id='specialist-photos');

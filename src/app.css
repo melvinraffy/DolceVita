@@ -164,3 +164,28 @@
 /* Specialist management opens to the directory; editing and creation stay in scrollable dialogs. */
 .specialist-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}.specialist-directory{margin-top:1.5rem}.specialist-directory-list{display:grid;gap:.75rem}.specialist-directory-item{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1rem;border:1px solid rgba(143,85,197,.2);border-radius:1rem;background:#fff}.specialist-directory-person{display:flex;align-items:center;min-width:0;gap:.7rem}.specialist-directory-person .specialist-avatar{width:2.8rem;height:2.8rem;flex:0 0 auto;margin:0}.specialist-directory-person strong,.specialist-directory-person small{display:block;overflow-wrap:anywhere}.specialist-directory-person small{color:var(--dv-muted)}.specialist-directory-avatar{display:grid;width:2.8rem;height:2.8rem;flex:0 0 auto;place-items:center;border-radius:50%;color:var(--dv-violet);background:#f4eaff}.specialist-directory-item>.btn{flex:0 0 auto}.specialist-modal-card{width:min(100%,55rem)}.specialist-modal-card .staff-service-grid{margin-bottom:1rem}.specialist-modal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
 @media(max-width:575.98px){.specialist-page-heading>.btn{width:100%}.specialist-directory-item{flex-wrap:wrap}.specialist-directory-item>.btn{margin-left:auto}.specialist-modal-actions>.btn{flex:1 1 100%}.specialist-modal-card .dv-react-modal-body{padding:1rem}}
+
+/* Mobile inbox is a single pane: the list and active thread must never overlap. */
+@media(max-width:767.98px){
+  .staff-inquiries-page .staff-inquiry-workspace{display:block;height:auto;min-height:0}
+  .staff-inquiries-page .staff-inquiry-workspace.is-list-view .staff-inquiry-thread-panel{display:none!important}
+  .staff-inquiries-page .staff-inquiry-workspace.has-selected-inquiry .staff-inquiry-sidebar{display:none!important}
+  .staff-inquiries-page .staff-inquiry-workspace.has-selected-inquiry .staff-inquiry-thread-panel{display:flex;min-height:0;max-height:none}
+  .staff-inquiries-page .staff-inquiry-sidebar{min-height:0;max-height:none}
+  .staff-inquiries-page .staff-inquiry-list{max-height:none;overflow:visible}
+  .staff-inquiries-page .staff-inquiry-thread-header{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+  .staff-inquiries-page .staff-inquiry-thread-header>div{min-width:0;flex:1 1 9rem;overflow-wrap:anywhere}
+  .staff-inquiries-page .staff-inquiry-thread-header>.staff-inquiry-thread-avatar{float:none;margin:0}
+  .staff-inquiries-page .staff-inquiry-thread-scroll{min-height:12rem;max-height:min(55dvh,30rem);overflow-y:auto}
+  body:has(.staff-inquiries-page) .dolce-vita-support-launcher{width:3.25rem;min-height:3.25rem;justify-content:center;padding:.5rem}
+  body:has(.staff-inquiries-page) .dolce-vita-support-launcher span{display:none}
+}
+
+/* Give each mobile inbox entry enough room for its name, email and message preview. */
+@media(max-width:767.98px){
+  .staff-inquiries-page .staff-inquiry-list{align-content:start;grid-auto-rows:max-content}
+  .staff-inquiries-page .staff-inquiry-list-item{width:100%;min-height:6.5rem;align-items:center;padding:.9rem .75rem;box-sizing:border-box}
+  .staff-inquiries-page .staff-inquiry-list-copy{min-width:0;align-content:center;gap:.18rem}
+  .staff-inquiries-page .staff-inquiry-list-copy small{margin:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+  .staff-inquiries-page .staff-inquiry-list-copy em{margin:0;line-height:1.35}
+}

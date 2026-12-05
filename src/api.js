@@ -124,8 +124,8 @@ export const apiSaveSpecialistServices = (specialistId, serviceIds) => rpc('save
 export const apiSetSpecialistActive = (specialistId, active) => rpc('set_specialist_active', { specialist_id: specialistId, active });
 export const apiSpecialistPhotoUrl = (path) => path ? supabase.storage.from('specialist-photos').getPublicUrl(path).data.publicUrl : null;
 export async function apiSaveSpecialistPhoto(specialistId, file) {
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file?.type) || file.size > 2 * 1024 * 1024) {
-    throw new Error('Choose a JPEG, PNG, or WebP photo no larger than 2 MB.');
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file?.type) || file.size > 50 * 1024 * 1024) {
+    throw new Error('Choose a JPEG, PNG, or WebP photo no larger than 50 MB.');
   }
   const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
   const path = `specialists/${specialistId}/${crypto.randomUUID()}.${extension}`;
