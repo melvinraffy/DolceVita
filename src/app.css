@@ -129,3 +129,8 @@
 #chatbotModal .assistant-composer{display:grid;grid-template-columns:minmax(0,1fr) 2.8rem;align-items:center;gap:.6rem;margin:0 -1.1rem;padding:.7rem 1.1rem!important}
 #chatbotModal .assistant-composer textarea{min-height:2.8rem;padding:.45rem .25rem!important}
 #chatbotModal .assistant-composer button{position:static!important;width:2.8rem!important;min-height:2.8rem!important;height:2.8rem!important;border-radius:.8rem!important}
+
+/* Keep the single-line support title compact and vertically balanced. */
+#chatbotModal .assistant-modal-header{padding:.72rem 1rem}
+#chatbotModal .assistant-modal-header h2{line-height:1.15}
+@media(max-width:575.98px){#chatbotModal .assistant-modal-header{padding:.68rem .85rem}}
