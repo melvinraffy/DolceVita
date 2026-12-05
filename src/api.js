@@ -23,7 +23,13 @@ async function callAiFunction(environmentName, body, requiresSession = false) {
     if (!session) throw new Error('You must be signed in to use the staff AI assistant.');
     headers.Authorization = `Bearer ${session.access_token}`;
   }
-  const result = await fetch(configuredFunctionUrl(environmentName), { method: 'POST', headers, body: JSON.stringify(body) });
+  let result;
+  try {
+    result = await fetch(configuredFunctionUrl(environmentName), { method: 'POST', headers, body: JSON.stringify(body) });
+  } catch (error) {
+    if (error instanceof TypeError) throw new Error('The AI service is unreachable. Confirm the Supabase Edge Function is deployed and that VITE_PUBLIC_AI_FUNCTION_URL is correct in Vercel.');
+    throw error;
+  }
   const data = await result.json().catch(() => ({}));
   if (!result.ok) throw new Error(data.error || 'The AI assistant could not complete this request.');
   return data;
