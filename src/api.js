@@ -110,11 +110,7 @@ export const apiCreateGuestInquiry = (message) => rpc('create_guest_inquiry', { 
 export const apiGuestSupportConversation = (inquiryId, accessToken) => rpc('guest_support_conversation', { inquiry: inquiryId, access_token: accessToken });
 export const apiGuestInquiryMessage = (inquiryId, accessToken, message) => rpc('guest_inquiry_message', { inquiry: inquiryId, access_token: accessToken, body: message });
 export const apiCustomerSupportConversation = () => rpc('customer_support_conversation');
-export const apiPublicInquiryTemplateOptions = () => rpc('public_inquiry_template_options');
-export const apiGuestSendInquiryTemplate = (templateId, inquiryId, accessToken) => rpc('guest_send_inquiry_template', { template_id: templateId, inquiry: inquiryId || null, access_token: accessToken || null });
 export const apiCustomerMessage = (id, message) => rpc('customer_inquiry_message', { inquiry: id, body: message });
-export const apiCustomerInquiryTemplateOptions = () => rpc('customer_inquiry_template_options');
-export const apiCustomerSendInquiryTemplate = (templateId, inquiryId) => rpc('customer_send_inquiry_template', { template_id: templateId, inquiry: inquiryId || null });
 export const apiStaffAppointmentStatus = (id, details) => rpc('staff_update_appointment', { appointment: id, update_data: details });
 export const apiCreateWalkInSale = (details) => rpc('create_walk_in_sale', { request: details });
 export const apiStaffInquiryMessage = (id, message, status) => rpc('staff_inquiry_message', { inquiry: id, body: message, next_status: status || 'responded' });
@@ -137,22 +133,6 @@ export async function apiCreateStaff(details) {
   }
   if (data?.error) throw new Error(data.error);
   return data;
-}
-
-export async function apiInquiryResponseTemplates() {
-  const { data, error } = await supabase.from('inquiry_response_templates').select('*').order('title');
-  fail(error, 'The reply templates could not be loaded.');
-  return data || [];
-}
-
-export async function apiSaveInquiryResponseTemplate(template) {
-  const payload = { title: template.title.trim(), body: template.body.trim() };
-  const query = template.id
-    ? supabase.from('inquiry_response_templates').update(payload).eq('id', template.id).select().single()
-    : supabase.from('inquiry_response_templates').insert(payload).select().single();
-  const { data, error } = await query;
-  fail(error, 'The reply template could not be saved.');
-  return { ...data, message: template.id ? 'Reply template updated.' : 'Reply template added.' };
 }
 
 export async function apiCreateCategory(name) {
