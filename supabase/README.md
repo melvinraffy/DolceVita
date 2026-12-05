@@ -7,11 +7,13 @@
 5. Register a customer account in the app. To make an administrator, open **Table Editor → profiles**, change that account's `role` to `admin`, and keep `status` as `active`.
 6. Sign out and sign in again as that administrator. You can then create services, approve staff, and upload service photos.
 
-## Admin-created receptionist accounts
+## Staff Personnel / Receptionist and Staff Specialists
 
-Service specialists are **not** staff accounts: admins add specialist names and assign services under **Specialists & receptionists**. Reception/cashier accounts retain a separate sign-in and process appointments. For the specialist booking workflow, apply `migrations/20261204_customer_reviews_staff_reports.sql`, then `migrations/20261205_customer_appointment_rescheduling.sql`, then `migrations/20261205_specialist_availability.sql`, then `migrations/20261206_separate_service_specialists.sql` in Supabase SQL Editor. The final migration does not convert existing staff accounts or historical staff-assigned bookings into specialists. Add each specialist and assign their services in the admin UI after deploying the frontend.
+Staff Specialists are **not** Staff Personnel / Receptionist accounts: admins add specialists and assign their expertise under **Staff Specialists**. Staff Personnel / Receptionist accounts retain a separate sign-in and process appointments. The internal `staff` role is unchanged. For specialist booking, apply `migrations/20261204_customer_reviews_staff_reports.sql`, then `migrations/20261205_customer_appointment_rescheduling.sql`, then `migrations/20261205_specialist_availability.sql`, then `migrations/20261206_separate_service_specialists.sql` in Supabase SQL Editor. The final migration does not convert existing accounts or historical staff-assigned bookings into specialists. Add each specialist and assign their services in the admin UI after deploying the frontend.
 
-The **Specialists & receptionists** page also lets an administrator create a reception/cashier staff login. Deploy the updated protected Edge Function before creating these accounts:
+For optional specialist portraits, apply `migrations/20261207_specialist_photos.sql` **after** the specialist migration. It creates a public-read photo bucket restricted to administrator uploads (JPEG, PNG or WebP; 2 MB maximum). **Staff Specialists** opens only specialist management; Staff Personnel / Receptionist accounts are not removed or converted. Select all applies to the currently visible category, and assignments still require **Save service assignments**.
+
+Staff Personnel / Receptionist accounts can still register for administrator approval. The protected `admin-create-staff` Edge Function remains available for account provisioning, but the Staff Specialists page does not call it. If using the function separately, deploy it first:
 
 ```bash
 npx supabase login

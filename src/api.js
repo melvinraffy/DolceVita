@@ -66,7 +66,7 @@ export async function apiLogin({ email, password, account_type }) {
   fail(profileError);
   if (profile.status !== 'active') {
     await supabase.auth.signOut();
-    throw new Error(profile.status === 'inactive' ? 'Your receptionist registration was not approved. Please contact the salon administrator.' : 'Your receptionist account is awaiting administrator approval.');
+    throw new Error(profile.status === 'inactive' ? 'Your Staff Personnel / Receptionist registration was not approved. Please contact the salon administrator.' : 'Your Staff Personnel / Receptionist account is awaiting administrator approval.');
   }
   if ((account_type === 'customer' && profile.role !== 'customer') || (account_type === 'staff' && !['staff', 'admin'].includes(profile.role))) {
     await supabase.auth.signOut();
@@ -93,7 +93,7 @@ export async function apiRegister(details) {
   fail(error);
   if (account_type === 'staff') {
     await supabase.auth.signOut();
-    return { message: 'Receptionist registration submitted. An administrator must approve the account before sign-in.' };
+    return { message: 'Staff Personnel / Receptionist registration submitted. An administrator must approve the account before sign-in.' };
   }
   if (!data.session) return { message: 'Account created. Check your email to confirm your account, then sign in.' };
   const { data: profile, error: profileError } = await supabase.from('profiles').select('*').eq('id', data.user.id).single();
@@ -122,6 +122,22 @@ export const apiSaveAppointmentReview = (appointmentId, rating, review) => rpc('
 export const apiCreateSpecialist = (name) => rpc('create_specialist', { specialist_name: name });
 export const apiSaveSpecialistServices = (specialistId, serviceIds) => rpc('save_specialist_services', { specialist_id: specialistId, service_ids: serviceIds });
 export const apiSetSpecialistActive = (specialistId, active) => rpc('set_specialist_active', { specialist_id: specialistId, active });
+export const apiSpecialistPhotoUrl = (path) => path ? supabase.storage.from('specialist-photos').getPublicUrl(path).data.publicUrl : null;
+export async function apiSaveSpecialistPhoto(specialistId, file) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file?.type) || file.size > 2 * 1024 * 1024) {
+    throw new Error('Choose a JPEG, PNG, or WebP photo no larger than 2 MB.');
+  }
+  const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
+  const path = `specialists/${specialistId}/${crypto.randomUUID()}.${extension}`;
+  const { error: uploadError } = await supabase.storage.from('specialist-photos').upload(path, file, { contentType: file.type, upsert: false });
+  fail(uploadError, 'Could not upload the specialist photo.');
+  try {
+    return await rpc('set_specialist_photo', { specialist_id: specialistId, photo_path: path });
+  } catch (error) {
+    await supabase.storage.from('specialist-photos').remove([path]).catch(() => {});
+    throw error;
+  }
+}
 export const apiCreateExpense = (details) => rpc('create_expense', { request: details });
 export const apiCloseCashDrawer = (details) => rpc('close_cash_drawer', { request: details });
 export const apiPublicAiAssistant = (message) => callAiFunction('VITE_PUBLIC_AI_FUNCTION_URL', { message });
