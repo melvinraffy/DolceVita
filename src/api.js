@@ -10,6 +10,25 @@ const rpc = async (name, args = {}) => {
   return data;
 };
 
+const configuredFunctionUrl = (name) => {
+  const url = import.meta.env[name];
+  if (!url) throw new Error(`${name} is not configured. Add it to .env.local and restart Vite.`);
+  return url;
+};
+
+async function callAiFunction(environmentName, body, requiresSession = false) {
+  const headers = { 'Content-Type': 'application/json', apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY };
+  if (requiresSession) {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) throw new Error('You must be signed in to use the staff AI assistant.');
+    headers.Authorization = `Bearer ${session.access_token}`;
+  }
+  const result = await fetch(configuredFunctionUrl(environmentName), { method: 'POST', headers, body: JSON.stringify(body) });
+  const data = await result.json().catch(() => ({}));
+  if (!result.ok) throw new Error(data.error || 'The AI assistant could not complete this request.');
+  return data;
+}
+
 const publicUser = (profile) => profile && ({
   id: profile.id,
   first_name: profile.first_name,
@@ -99,6 +118,8 @@ export const apiSaveAppointmentReview = (appointmentId, rating, review) => rpc('
 export const apiSaveStaffServices = (staffId, serviceIds) => rpc('save_staff_services', { staff_id: staffId, service_ids: serviceIds });
 export const apiCreateExpense = (details) => rpc('create_expense', { request: details });
 export const apiCloseCashDrawer = (details) => rpc('close_cash_drawer', { request: details });
+export const apiPublicAiAssistant = (message) => callAiFunction('VITE_PUBLIC_AI_FUNCTION_URL', { message });
+export const apiRbacAiAssistant = ({ instruction, conversation }) => callAiFunction('VITE_RBAC_AI_FUNCTION_URL', { instruction, conversation }, true);
 export async function apiCreateStaff(details) {
   const { data, error } = await supabase.functions.invoke('admin-create-staff', { body: details });
   if (error) {

@@ -2,3 +2,9 @@ project_id = "gyzfswactxkggwepkfpw"
 
 [functions.admin-create-staff]
 verify_jwt = true
+
+[functions.public-ai-assistant]
+verify_jwt = false
+
+[functions.rbac-ai-assistant]
+verify_jwt = true

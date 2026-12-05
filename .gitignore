@@ -13,6 +13,7 @@
 .env.local
 .env.backup
 .env.production
+supabase/functions/.env
 .phpactor.json
 .phpunit.result.cache
 Homestead.json

@@ -28,3 +28,29 @@ VITE_SUPABASE_PUBLISHABLE_KEY=your-complete-publishable-key
 ```
 
 Never add a database password, a secret key, or a service-role key to Vercel frontend variables.
+
+## Gemini AI assistants
+
+The browser uses these non-secret Edge Function URLs in `.env.local`:
+
+```text
+VITE_PUBLIC_AI_FUNCTION_URL=https://gyzfswactxkggwepkfpw.supabase.co/functions/v1/public-ai-assistant
+VITE_RBAC_AI_FUNCTION_URL=https://gyzfswactxkggwepkfpw.supabase.co/functions/v1/rbac-ai-assistant
+```
+
+Do **not** put Gemini AI Studio keys in `.env.local`, Vercel `VITE_*` variables, or React code: Vite exposes all `VITE_*` values to browser visitors. Copy `supabase/functions/.env.example` to the ignored `supabase/functions/.env`, then paste the two Gemini keys there for local Edge Function development:
+
+```text
+GEMINI_PUBLIC_API_KEY=your_landing_page_gemini_key
+GEMINI_RBAC_API_KEY=your_staff_admin_gemini_key
+```
+
+For deployed functions, set the same secrets in Supabase before deployment:
+
+```bash
+npx supabase secrets set GEMINI_PUBLIC_API_KEY=your_landing_page_gemini_key GEMINI_RBAC_API_KEY=your_staff_admin_gemini_key --project-ref gyzfswactxkggwepkfpw --yes
+npm run deploy:public-ai
+npm run deploy:rbac-ai
+```
+
+The public assistant receives only the public service catalogue. The RBAC assistant requires a valid Supabase session and independently verifies active staff or administrator access before drafting a reply for human review.

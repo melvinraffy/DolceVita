@@ -7,7 +7,9 @@
         "dev": "vite",
         "build": "vite build",
         "preview": "vite preview",
-        "deploy:admin-create-staff": "npx supabase functions deploy admin-create-staff --project-ref gyzfswactxkggwepkfpw"
+    "deploy:admin-create-staff": "npx supabase functions deploy admin-create-staff --project-ref gyzfswactxkggwepkfpw",
+    "deploy:public-ai": "npx supabase functions deploy public-ai-assistant --project-ref gyzfswactxkggwepkfpw --no-verify-jwt",
+    "deploy:rbac-ai": "npx supabase functions deploy rbac-ai-assistant --project-ref gyzfswactxkggwepkfpw"
     },
     "dependencies": {
         "@supabase/supabase-js": "^2.118.0",
