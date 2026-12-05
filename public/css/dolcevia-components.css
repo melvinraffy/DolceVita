@@ -83,12 +83,23 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
 /* Compact public support panel: desktop uses a focused right-side conversation window. */
 #chatbotModal.dv-react-modal{align-items:flex-end;justify-content:flex-end;padding:0 1.5rem 5.75rem;background:rgba(67,36,79,.12)}
 #chatbotModal .dv-react-modal-card.chat-modal{width:min(100%,24.5rem);height:min(65dvh,42rem);max-height:65dvh;margin:0;border-radius:1.25rem;box-shadow:0 22px 52px rgba(67,36,79,.26)}
-#chatbotModal .assistant-modal-header{padding:.9rem 1rem}
-#chatbotModal .assistant-modal-body{padding:.85rem}
-#chatbotModal .assistant-messages{gap:.55rem;padding:.05rem .05rem .6rem}
-#chatbotModal .assistant-message{max-width:90%;padding:.7rem .8rem;font-size:.9rem;line-height:1.42}
-#chatbotModal .assistant-composer{grid-template-columns:minmax(0,1fr) 3.15rem;gap:.55rem;margin-top:.6rem}
-#chatbotModal .assistant-composer textarea,#chatbotModal .assistant-composer button{min-height:4.1rem;border-radius:.85rem}
+#chatbotModal .assistant-modal-header{gap:.85rem;padding:1.45rem 1.2rem;background:linear-gradient(112deg,#65388e 0%,#9851a9 56%,#d66fa8 100%)}
+#chatbotModal .assistant-mark{width:3.1rem;height:3.1rem;font-size:1rem}
+#chatbotModal .assistant-modal-header h2{font-size:1.08rem}
+#chatbotModal .assistant-modal-header p{font-size:.72rem}
+#chatbotModal .assistant-refresh,#chatbotModal .assistant-close{width:2.35rem;height:2.35rem;font-size:.92rem}
+#chatbotModal .assistant-modal-body{padding:1.15rem 1.1rem 0;background:#fbfafb}
+#chatbotModal .assistant-messages{gap:.7rem;padding:.05rem .05rem 1rem}
+#chatbotModal .assistant-message{max-width:100%;padding:.95rem 1rem;border-radius:1.2rem 1.2rem 1.2rem .4rem;font-size:.9rem;line-height:1.5}
+#chatbotModal .assistant-staff-questions{margin:0;padding:.1rem 0 .8rem;border:0;background:transparent}
+#chatbotModal .assistant-staff-questions>small{display:none}
+#chatbotModal .assistant-staff-questions>div{display:grid;justify-items:end;gap:.55rem}
+#chatbotModal .assistant-staff-questions button{padding:.55rem .85rem;border:1px solid #70458d;border-radius:1rem;color:#513264;background:#fff;font-size:.78rem;font-weight:500}
+#chatbotModal .assistant-composer{position:relative;display:block;margin:0 -1.1rem;padding:1.15rem 1.1rem 2.9rem;border-top:1px solid rgba(143,85,197,.2);background:#fff}
+#chatbotModal .assistant-composer textarea{display:block;width:100%;min-height:3.8rem;padding:.1rem 3rem .1rem .25rem;resize:none;border:0!important;border-radius:0;color:#43244f;background:transparent;box-shadow:none!important;font-size:.9rem;line-height:1.45}
+#chatbotModal .assistant-composer textarea::placeholder{color:#aaa4ad}
+#chatbotModal .assistant-composer button{position:absolute;right:1.1rem;bottom:.75rem;display:grid;width:2.15rem;min-height:2.15rem;padding:0;place-items:center;border:0;border-radius:50%;color:#fff;background:linear-gradient(135deg,#8f55c5,#cf68a7);font-size:.8rem}
+#chatbotModal .assistant-note{display:none}
 @media(max-width:575.98px){#chatbotModal.dv-react-modal{align-items:flex-end;padding:.75rem;background:rgba(67,36,79,.2)}#chatbotModal .dv-react-modal-card.chat-modal{width:100%;height:min(38rem,calc(100dvh - 1.5rem));max-height:calc(100dvh - 1.5rem);border-radius:1.15rem}}
 
 /* Motion and booking-calendar polish. */
