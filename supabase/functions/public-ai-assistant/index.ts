@@ -28,7 +28,7 @@ Deno.serve(async (request) => {
     if (message.length < 2 || message.length > 1500) return response({ error: 'Enter a message between 2 and 1,500 characters.' }, 400, corsHeaders);
     const result = await generateGeminiText({
       apiKey: Deno.env.get('GEMINI_PUBLIC_API_KEY') || '',
-      model: Deno.env.get('GEMINI_PUBLIC_MODEL') || 'gemini-2.5-flash',
+      model: Deno.env.get('GEMINI_PUBLIC_MODEL') || 'gemini-3.5-flash-lite',
       systemInstruction: instructions,
       contents: [{ role: 'user', parts: [{ text: `PUBLIC SERVICE CATALOGUE:\n${JSON.stringify(await getPublicCatalogue())}\n\nVISITOR QUESTION:\n${message}` }] }],
       maxOutputTokens: 260,

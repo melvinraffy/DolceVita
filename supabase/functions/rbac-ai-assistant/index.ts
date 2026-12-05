@@ -32,7 +32,7 @@ Deno.serve(async (request) => {
 
     const result = await generateGeminiText({
       apiKey: Deno.env.get('GEMINI_RBAC_API_KEY') || '',
-      model: Deno.env.get('GEMINI_RBAC_MODEL') || 'gemini-2.5-flash',
+      model: Deno.env.get('GEMINI_RBAC_MODEL') || 'gemini-3.5-flash-lite',
       systemInstruction: instructions,
       contents: [{ role: 'user', parts: [{ text: `STAFF INSTRUCTION:\n${instruction}\n\nCUSTOMER CONVERSATION:\n${JSON.stringify(conversation)}` }] }],
       maxOutputTokens: 280,
