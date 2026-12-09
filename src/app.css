@@ -193,10 +193,15 @@
 /* Keep timestamps legible on the purple customer bubbles in every conversation view. */
 .conversation-message.is-customer small{color:#fff}
 
-/* Verified service ratings on public cards and selectable stars after a completed visit. */
-.service-rating{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.35rem 0 .6rem;color:#765781}
-.service-rating-stars{display:inline-flex;gap:.12rem;color:#b86d24;font-size:1rem}
-.service-rating small{font-size:.78rem;font-weight:700}
+/* Verified completed-visit ratings at the bottom of the landing page. */
+.landing-reviews-section{background:#fff7fc}
+.landing-reviews-section .section-copy{margin-right:auto;margin-left:auto;text-align:center}
+.landing-reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.landing-review-card{display:grid;align-content:start;gap:.65rem;padding:1.3rem;border:1px solid rgba(143,85,197,.17);border-radius:1.1rem;background:#fff;box-shadow:0 12px 25px rgba(91,51,107,.07)}
+.landing-review-stars{display:flex;gap:.2rem;color:#b86d24;font-size:1.2rem}
+.landing-review-card strong{color:var(--dv-ink);font-size:1.05rem}
+.landing-review-card small{color:#705d79}
+.landing-reviews-state{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.8rem;margin:0;padding:1.6rem;border:1px solid rgba(143,85,197,.17);border-radius:1rem;color:var(--dv-ink);background:#fff;text-align:center}
 .appointment-review-form{margin:.5rem 0 1.5rem}
 .appointment-review-form .review-stars button{color:#765781;cursor:pointer}
 .appointment-review-form .review-stars button.is-selected{color:#b86d24}

@@ -53,7 +53,7 @@ export async function apiCatalogue() {
   return data;
 }
 
-export const apiPublicServiceRatings = () => rpc('public_service_ratings');
+export const apiPublicCompletedReviews = () => rpc('public_completed_reviews');
 
 export async function apiBootstrap() {
   const { data: { session } } = await supabase.auth.getSession();
