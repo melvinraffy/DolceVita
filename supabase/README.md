@@ -13,6 +13,8 @@ Staff Specialists are **not** Staff Personnel / Receptionist accounts: admins ad
 
 For optional specialist portraits, apply `migrations/20261207_specialist_photos.sql` **after** the specialist migration. It creates a public-read photo bucket restricted to administrator uploads (JPEG, PNG or WebP; 50 MB maximum). If the photo migration was already applied, run `migrations/20261208_specialist_photo_50mb.sql` to update the existing bucket. The project's global Storage file-size limit must also be at least 50 MB. **Staff Specialists** opens only specialist management; Staff Personnel / Receptionist accounts are not removed or converted. Select all applies to the currently visible category, and assignments still require **Save service assignments**.
 
+To show verified service rating averages on the public landing page, run `migrations/20261209_public_service_ratings.sql` in Supabase SQL Editor after the customer reviews and specialist migrations. Completed appointments can be rated from the customer dashboard or My Appointments; a multi-service appointment shares its visit rating across its included services. The public function exposes only aggregate ratings and counts.
+
 Staff Personnel / Receptionist accounts can still register for administrator approval. The protected `admin-create-staff` Edge Function remains available for account provisioning, but the Staff Specialists page does not call it. If using the function separately, deploy it first:
 
 ```bash

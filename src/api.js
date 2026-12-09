@@ -53,6 +53,8 @@ export async function apiCatalogue() {
   return data;
 }
 
+export const apiPublicServiceRatings = () => rpc('public_service_ratings');
+
 export async function apiBootstrap() {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) return apiCatalogue();

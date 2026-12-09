@@ -192,3 +192,12 @@
 
 /* Keep timestamps legible on the purple customer bubbles in every conversation view. */
 .conversation-message.is-customer small{color:#fff}
+
+/* Verified service ratings on public cards and selectable stars after a completed visit. */
+.service-rating{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.35rem 0 .6rem;color:#765781}
+.service-rating-stars{display:inline-flex;gap:.12rem;color:#b86d24;font-size:1rem}
+.service-rating small{font-size:.78rem;font-weight:700}
+.appointment-review-form{margin:.5rem 0 1.5rem}
+.appointment-review-form .review-stars button{color:#765781;cursor:pointer}
+.appointment-review-form .review-stars button.is-selected{color:#b86d24}
+.appointment-review-form .review-stars button:focus-visible{outline:2px solid #8f55c5;outline-offset:2px;border-radius:.3rem}
