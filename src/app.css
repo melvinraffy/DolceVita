@@ -201,3 +201,10 @@
 .appointment-review-form .review-stars button{color:#765781;cursor:pointer}
 .appointment-review-form .review-stars button.is-selected{color:#b86d24}
 .appointment-review-form .review-stars button:focus-visible{outline:2px solid #8f55c5;outline-offset:2px;border-radius:.3rem}
+
+.appointment-rate-trigger{margin:.5rem 0 1.25rem}
+.appointment-rating-overlay{z-index:1080}
+.appointment-rating-modal{width:min(100%,30rem)}
+.appointment-rating-modal .appointment-review-form{margin:0;border:0;border-radius:0;background:#fff}
+.appointment-rating-modal .review-stars{gap:.5rem}
+.appointment-rating-modal .review-stars button{font-size:1.8rem}

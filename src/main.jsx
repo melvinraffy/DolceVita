@@ -207,7 +207,50 @@ function Booking(){
   </form></div></section>;
 }
 function Receipt({id}){const {data,user}=useStore();const a=data.appointments.find(x=>x.id===id);if(!a||(!user||(!['staff','admin'].includes(user.role)&&a.customer_id!==user.id)))return <Dashboard/>;const customer=data.users.find(u=>u.id===a.customer_id);const specialist=data.specialists.find(person=>person.id===a.specialist_id);return <section className="section-padding"><div className="container"><div className="receipt-card mx-auto"><div className="d-flex justify-content-between align-items-start"><div><h1 className="auth-title">{a.sale?'Official Receipt':'Appointment Proof'}</h1></div><Status status={a.status}/></div><div className="receipt-reference">{a.sale?.receipt_number||a.booking_reference}</div><p className="text-muted">Keep this booking reference to monitor your appointment request.</p><hr/><div className="row"><div className="col-sm-6"><strong>Customer</strong><p>{customer?.name}<br/>{a.contact_number}</p></div><div className="col-sm-6"><strong>Preferred schedule</strong><p>{dateText(a.appointment_date)}<br/>{timeText(a.start_time)}</p></div>{a.specialist_id&&<div className="col-12"><strong>Chosen specialist</strong><p>{specialist?.name||'Specialist details unavailable'}</p></div>}</div><h3 className="mt-4">Selected services</h3>{a.items.map(i=><div className="d-flex justify-content-between border-bottom py-2" key={i.service_id}><span>{i.service_name} <small className="text-muted">Ãƒâ€šÃ‚Â· {i.duration_minutes} min</small></span><strong>{money(i.line_total)}</strong></div>)}<div className="d-flex justify-content-between pt-3 fs-5"><strong>{a.sale?'Amount paid':'Estimated total'}</strong><strong>{money(a.sale?.actual_total||a.estimated_total)}</strong></div>{a.sale&&<p className="demo-note mt-3">Official receipt ? {String(a.sale.payment_method||'').replace('_',' ')} ? {new Date(a.sale.collected_at).toLocaleString()}</p>}<p className="demo-note mt-3">Estimated total and appointment time are subject to salon confirmation.</p><div className="d-flex flex-wrap gap-2 mt-4"><Link className="btn btn-dv" to={user.role==='customer'?'/dashboard':user.role==='staff'?'/staff/appointments':'/admin/appointments'}>View appointments</Link><button className="btn btn-outline-dv" onClick={()=>print()}>Print proof</button></div></div></div></section>}
-function AppointmentReview({appointment}){const {toast,refresh}=useStore();const [rating,setRating]=useState(appointment.review?.rating||0),[body,setBody]=useState(appointment.review?.review||''),[saving,setSaving]=useState(false);useEffect(()=>{setRating(appointment.review?.rating||0);setBody(appointment.review?.review||'')},[appointment.review?.rating,appointment.review?.review]);const save=async e=>{e.preventDefault();if(!rating||saving)return;setSaving(true);try{const result=await apiSaveAppointmentReview(appointment.id,rating,body);await refresh();toast({type:'success',message:result.message})}catch(err){toast({type:'danger',message:err.message})}finally{setSaving(false)}};return <form className="appointment-review-form" onSubmit={save}><strong>{appointment.review?'Update your rating':'Rate your completed visit'}</strong><div className="review-stars" role="group" aria-label={`Rate completed visit ${appointment.booking_reference}`}>{[1,2,3,4,5].map(star=><button type="button" key={star} className={star<=rating?'is-selected':''} onClick={()=>setRating(star)} disabled={saving} aria-pressed={star===rating} aria-label={`${star} ${star===1?'star':'stars'}`}><i className={`bi ${star<=rating?'bi-star-fill':'bi-star'}`} aria-hidden="true"/></button>)}</div><textarea className="form-control" rows="2" value={body} onChange={e=>setBody(e.target.value)} disabled={saving} aria-label="Review (optional)" placeholder="Share your experience (optional)"/><button className="btn btn-outline-dv" disabled={!rating||saving}>{saving?'Saving rating...':'Save rating'}</button></form>}
+function AppointmentReview({appointment}){
+  const {toast,refresh}=useStore();
+  const [open,setOpen]=useState(false),[rating,setRating]=useState(appointment.review?.rating||0),[body,setBody]=useState(appointment.review?.review||''),[saving,setSaving]=useState(false);
+  const triggerRef=useRef(null),modalRef=useRef(null),savingRef=useRef(saving);
+  savingRef.current=saving;
+  const titleId=`appointment-rating-${appointment.id}`;
+  useEffect(()=>{setRating(appointment.review?.rating||0);setBody(appointment.review?.review||'')},[appointment.review?.rating,appointment.review?.review]);
+  useEffect(()=>{
+    if(!open)return;
+    const keydown=event=>{
+      if(event.key==='Escape'&&!savingRef.current){setOpen(false);return}
+      if(event.key!=='Tab')return;
+      const focusable=[...modalRef.current.querySelectorAll('button:not(:disabled),textarea:not(:disabled)')];
+      const first=focusable[0],last=focusable.at(-1);
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+    };
+    document.addEventListener('keydown',keydown);
+    modalRef.current?.querySelector('.btn-close')?.focus();
+    return()=>{document.removeEventListener('keydown',keydown);triggerRef.current?.focus()};
+  },[open]);
+  const close=()=>{if(!saving)setOpen(false)};
+  const save=async event=>{
+    event.preventDefault();if(!rating||saving)return;
+    setSaving(true);
+    try{const result=await apiSaveAppointmentReview(appointment.id,rating,body);await refresh();setOpen(false);toast({type:'success',message:result.message})}
+    catch(err){toast({type:'danger',message:err.message})}
+    finally{setSaving(false)}
+  };
+  return <>
+    <button ref={triggerRef} type="button" className="btn btn-outline-dv btn-sm appointment-rate-trigger" onClick={()=>setOpen(true)} aria-label={`${appointment.review?'Update rating for':'Rate'} ${appointment.booking_reference}`}>{appointment.review?'Update rating':'Rate it!'}</button>
+    {open&&<div className="dv-react-modal appointment-rating-overlay" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)close()}}>
+      <div ref={modalRef} className="dv-react-modal-card appointment-rating-modal" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+        <div className="dv-react-modal-head"><h2 id={titleId} className="fs-4 mb-0">{appointment.review?'Update your rating':'Rate your completed visit'}</h2><button type="button" className="btn-close" onClick={close} disabled={saving} aria-label="Close rating"/></div>
+        <form className="appointment-review-form dv-react-modal-body" onSubmit={save}>
+          <p className="mb-0">{appointment.items.map(item=>item.service_name).join(', ')}</p>
+          <div className="review-stars" role="group" aria-label={`Rate completed visit ${appointment.booking_reference}`}>{[1,2,3,4,5].map(star=><button type="button" key={star} className={star<=rating?'is-selected':''} onClick={()=>setRating(star)} disabled={saving} aria-pressed={star===rating} aria-label={`${star} ${star===1?'star':'stars'}`}><i className={`bi ${star<=rating?'bi-star-fill':'bi-star'}`} aria-hidden="true"/></button>)}</div>
+          <textarea className="form-control" rows="2" value={body} onChange={event=>setBody(event.target.value)} disabled={saving} aria-label="Review (optional)" placeholder="Share your experience (optional)"/>
+          <div className="d-flex justify-content-end gap-2 flex-wrap"><button type="button" className="btn btn-outline-dv" onClick={close} disabled={saving}>Cancel</button><button type="submit" className="btn btn-dv" disabled={!rating||saving}>{saving?'Saving rating...':'Save rating'}</button></div>
+        </form>
+      </div>
+    </div>}
+  </>;
+}
 function Message({message,customer}){const cls=message.sender_role==='customer'?'is-customer':message.sender_role==='ai'?'is-ai':'is-owner';const name=message.sender_role==='customer'?(customer?.name||'Customer'):message.sender_role==='ai'?'AI assistant Ãƒâ€šÃ‚Â· Receptionists offline':'Dolce Vita support';return <div className={`conversation-message ${cls}`}><span className="conversation-avatar">{message.sender_role==='customer'?(customer?.first_name?.[0]||'C'):<i className={`bi ${message.sender_role==='ai'?'bi-robot':'bi-person-heart'}`}/>}</span><div><strong>{name}</strong><small>{new Date(message.created_at).toLocaleString()}</small><p>{message.message}</p></div></div>}
 function MessageForm({onSend,button='Send'}){const [v,setV]=useState('');const submit=e=>{e.preventDefault();onSend(v);setV('')};const sendOnEnter=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit()}};return <form className="conversation-reply-form" onSubmit={submit}><textarea className="form-control" rows="2" required value={v} onChange={e=>setV(e.target.value)} onKeyDown={sendOnEnter} placeholder="Write a message..." aria-label="Write a message. Press Enter to send, or Shift plus Enter for a new line."/><button className="btn btn-outline-dv btn-sm" type="submit"><i className="bi bi-send-fill me-1"/>{button}</button></form>}
 function Metric({icon,label,value,text,attention=false}){return <div className="col-6 col-xl-3"><article className={`staff-metric-card ${attention?'is-attention':''}`}><span className="staff-metric-icon"><i className={`bi ${icon}`}/></span><div><small>{label}</small><strong>{value}</strong><p>{text}</p></div></article></div>}
