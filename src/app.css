@@ -189,3 +189,6 @@
   .staff-inquiries-page .staff-inquiry-list-copy small{margin:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
   .staff-inquiries-page .staff-inquiry-list-copy em{margin:0;line-height:1.35}
 }
+
+/* Keep timestamps legible on the purple customer bubbles in every conversation view. */
+.conversation-message.is-customer small{color:#fff}
